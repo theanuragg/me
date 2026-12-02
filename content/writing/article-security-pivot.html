@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why I Pivoted to Security - Anurag's Homepage</title>
+
+  <!-- Standard SEO -->
+  <meta name="description"
+    content="How an audit report on my own code turned a founding engineer into a red teamer. The full story: OnlyFounder, the audit shock, Rektoff, SRD Exchange, and why offensive security in fintech is where I'm heading.">
+  <meta name="keywords"
+    content="Security, Red Team, Offensive Security, Solana, Smart Contract Auditing, Fintech, Founding Engineer, AI Code, Rektoff, Career Pivot">
+  <link rel="canonical" href="https://anurag.me/writing/article-security-pivot.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Why I Pivoted to Security - Anurag's Homepage">
+  <meta property="og:description"
+    content="How an audit report on my own code turned a founding engineer into a red teamer. The full story.">
+  <meta property="og:image" content="https://anurag.me/og/default-card.jpg">
+  <meta property="article:author" content="Anurag">
+  <meta name="twitter:image:alt" content="Why I Pivoted to Security - Anurag's Homepage">
+  <meta name="twitter:creator" content="@theanuragg">
+  <meta property="og:image:alt" content="Why I Pivoted to Security - Anurag's Homepage">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://anurag.me/writing/article-security-pivot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anurag's Site">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why I Pivoted to Security - Anurag's Homepage">
+  <meta name="twitter:description"
+    content="How an audit report on my own code turned a founding engineer into a red teamer.">
+  <meta name="twitter:image" content="https://anurag.me/og/default-card.jpg">
+  <meta name="twitter:site" content="@theanuragg">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Why I Pivoted to Security",
+      "description": "How an audit report on my own code turned a founding engineer into a red teamer. The full story: OnlyFounder, the audit shock, Rektoff, SRD Exchange, and why offensive security in fintech is where I'm heading.",
+      "image": "https://anurag.me/WhatsApp%20Image%202026-04-03%20at%2014.53.23.jpeg",
+      "author": {
+        "@type": "Person",
+        "name": "Anurag"
+      },
+      "url": "https://anurag.me/writing/article-security-pivot.html"
+    }
+    </script>
+
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <aside class="sidebar left-sidebar">
+      <h3>Anurag's site:</h3>
+      <ul>
+        <li><a href="../index.html">Start Here</a></li>
+        <li><a href="../index.html">Homepage</a></li>
+        <li><a href="https://github.com/theanuragg">GitHub</a></li>
+        <li><a href="../documentation.html">Experience</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../software.html">Software</a></li>
+        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../gallery.html">Gallery</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <h1>Why I Pivoted to Security</h1>
+
+      <p><em>The honest version: an audit report on my own code broke something in my head, and I
+          couldn't put it back together. What follows is the whole story, how I got into hacking,
+          why it happened at the worst possible moment, and why I'm now pointing my career at red
+          teaming banks and fintech.</em></p>
+
+      <h2>Before any of this: the kid with too many operating systems</h2>
+
+      <p>When I was 15 or 16 I was already hopping between Linux distros. Ubuntu, then Mint, then
+          whatever looked interesting on DistroWatch that week. I broke my install constantly, wrong partition, deleted dependency, X server refusing to start, and I fixed it
+          myself, because nobody else was going to. There was no one to call. It was just me, a
+          live USB, and a forum post from 2009.</p>
+
+      <p>That's not a humblebrag about being a prodigy. It's the opposite: I was a kid with time
+          and a machine I could afford to break. But it built something important without me
+          noticing, I got comfortable being lost. Comfortable reading errors that made no sense,
+          comfortable in a terminal, comfortable with the feeling of <em>the system is doing
+            something I don't understand and I'm going to figure it out anyway</em>.</p>
+
+      <p>Years later, when I started learning security properly, people around me were fighting
+          the environment, Linux felt hostile, the command line felt like punishment. For me it
+          felt like home. That early weird hobby turned out to be the unfair advantage. Everything
+          after this point was easier for me than it should have been, and I know it.</p>
+
+      <h2>Founding engineer: leading everything, shipping everything</h2>
+
+      <p>Fast forward. I ended up as a Founding Engineer at a token launchpad, OnlyFounder, and
+          in a founding team, "founding engineer" really means: whatever exists, you built it. My
+          side of the map was infrastructure and backend. I was leading everything on that side:
+          designing the systems, writing the code, reviewing every PR that came in, owning the
+          architecture of a product where people would put real money on the line.</p>
+
+      <p>We were a modern team, which at that time meant one specific thing: we used AI to write
+          a lot of our code. And it was genuinely good. The AI-assisted workflow let us move at a
+          speed that would have been unthinkable for a team our size a few years earlier. I paired
+          that with manual testing, proper benchmarking, and the best practices I knew. I reviewed
+          every PR myself. I knew this codebase the way you know your own apartment, every
+          corner, every weird cable in the wall.</p>
+
+      <p>And here's the part I need to admit, because the whole pivot starts there: I was
+          confident. Not reckless, not lazy, confident. We tested manually. We benchmarked. We
+          followed the best methods available to us. If you had asked me to rate our readiness, I
+          would have said something smug like "we're solid."</p>
+
+      <p>We were not expecting really critical issues from the audit. Let's just get that on the
+          table early.</p>
+
+      <h2>The day the audit report arrived</h2>
+
+      <p>Like any serious launchpad handling user funds, we sent the platform, the app and the
+          API surface, for an external security audit. In my head, this was a formality with
+          extra steps. A box to tick before launch. Maybe they'd flag some missing rate limit or
+          an outdated dependency. I was almost looking forward to the validation.</p>
+
+      <p>Then the report arrived.</p>
+
+      <blockquote>
+        <p>I opened it expecting a clean bill of health. What I got was a list, a long,
+            organized, professional list, of bugs and vulnerabilities in code I had reviewed,
+            tested, benchmarked, and believed I knew completely. Critical issues. In <em>our</em>
+            code. Written with AI. Tested by hand. Benchmarked. Best practices. All of it, and
+            still.</p>
+      </blockquote>
+
+      <p>I was shocked. Genuinely shocked, not "oh interesting, feedback" shock, but
+          sitting-in-silence-staring-at-the-screen shock. It wasn't the existence of bugs that hit
+          me; bugs exist, fine. It was the <em>amount</em>. The density. These weren't typo-level
+          issues, they were the kind of findings that, if a stranger had found them before we
+          did, would have been a very bad day for a lot of real users.</p>
+
+      <p>And one thought kept circling: <strong>if a small external team found all of this in a
+          few weeks, what does that say about everything else being shipped exactly the way we
+          were shipping it?</strong></p>
+
+      <p>Because that's the uncomfortable truth I had to sit with: AI writes code fast, and we
+          reviewed it at human speed. We measured performance with benchmarks, but nobody was
+          benchmarking for abuse. My manual testing asked "does this work?", never "how does
+          this break when someone intelligent, patient, and hostile is on the other side of the
+          wire?" Every tool we used optimized for shipping. None of them optimized for being
+          attacked.</p>
+
+      <p>That report was the turning point. Not a blog post, not a CTF, not a course. A document
+          about my own work.</p>
+
+      <h2>Instead of closing tickets, I called the auditor</h2>
+
+      <p>Here's the decision I'm proudest of. The normal reaction to an audit report is: triage,
+          fix, re-test, close, move on. I started doing exactly that, and stopped. Because I
+          realized the most valuable artifact in that PDF wasn't the vulnerabilities. It was the
+          person who found them.</p>
+
+      <p>So I went back to the engineering researcher who did our audit, and instead of treating
+          it like a vendor transaction, I built a real relationship with the team. I asked
+          questions that were embarrassing to ask: how did you even think to check this? What were
+          you looking at when you found it? What made you suspicious? And they, generously,
+          patiently, taught me. How they recon a target. How they read code not as an author but
+          as an attacker. How a "small" bug becomes a critical one when you chain it with
+          something else.</p>
+
+      <p>Every finding in that report stopped being a ticket and became a lesson: here is how
+          your system looks from the outside, and here is the exact path someone could have walked
+          in. I'm still grateful to those people. They could have just sent the invoice and moved
+          to the next client. Instead they answered the questions of a founder who'd just been
+          humbled, and that mentorship is a big part of why I'm writing this article at all.</p>
+
+      <p>Somewhere in those conversations, something clicked: the skills that made me a good
+          founding engineer, systems thinking, knowing where state lives, understanding what the
+          money path looks like end to end, are exactly the skills an attacker uses. I wasn't
+          starting from zero. I was starting from the inside.</p>
+
+      <h2>Rektoff: six weeks of feeling stupid</h2>
+
+      <p>Relationships opened doors, and one of them led me to the Rektoff Solana audit security
+          bootcamp, six weeks, focused specifically on auditing Solana programs. I went in
+          thinking my engineering background would carry me.</p>
+
+      <p>For the first weeks, everything seemed too advanced. The way the instructors read a
+          program, the bug classes, the way an exploit chain was assembled from pieces that looked
+          harmless individually, I understood the words and missed the music. It was the same
+          feeling as day one with Linux: being lost, but this time surrounded by people for whom
+          it wasn't lost at all.</p>
+
+      <p>But I'd been lost before. I kept showing up, kept redoing the exercises, kept asking the
+          dumb questions. And then, same as with Linux, it started to click. Patterns repeated.
+          The "advanced" material started reading like a language instead of noise. By the later
+          weeks I was looking at programs and seeing the questions an auditor asks forming on my
+          own. That transition, from drowning to fluent, is one of the most addictive feelings
+          I've experienced, and it's a big reason I trust this pivot is the right one.</p>
+
+      <h2>Leaving the best job I ever had</h2>
+
+      <p>After some time, I had to leave OnlyFounder. That sentence deserves weight: I loved that
+          role. Leading the infra and backend of a real product, shipping fast, the team trusting
+          me with everything, leaving was not an obvious decision. But I could feel where my
+          attention actually was. I'd open the codebase and instead of seeing features, I'd see
+          attack surface. That's not a mindset you can unlearn, and honestly, I didn't want to.</p>
+
+      <p>So I made it deliberate: I left, and I went deep into security. Not as a hobby next to a
+          job, as the job. I started working on the SRD Exchange, on the contract base side,
+          while learning hacking in parallel, side by side, every single day. Building smart
+          contract systems with one hand, studying how systems like it get broken with the other.
+          Doing a bunch of stuff, reading audits, reproducing findings, learning the offensive
+          tradecraft properly, not just the highlight reel.</p>
+
+      <p>Two things kept me honest through that stretch. First: the memory of that audit report, I never want to be the founder who's shocked again, and I want even less for others to
+          be shocked because of something I shipped. Second: the 15-year-old with the broken Linux
+          install, who never needed anyone to tell him that figuring it out is the fun part.</p>
+
+      <h2>Why security, actually</h2>
+
+      <p>People ask why I'd walk away from a strong engineering career to start over in security.
+          The answer has a few layers:</p>
+
+      <p><strong>1. Builders make dangerous attackers, and that's the point.</strong> I've
+          designed payment flows, queueing systems, real-time pipelines, auth boundaries. When I
+          look at a system now, I don't see the dashboard, I see where state lives, where trust
+          gets assumed, and where the money touches code. That map doesn't come from a
+          certification. It comes from having been the person responsible when it breaks.</p>
+
+      <p><strong>2. Fintech is where the stakes actually are.</strong> In social apps, a bug costs
+          embarrassing screenshots. In banks, exchanges, launchpads, payment rails, a bug costs
+          money, instantly, irreversibly. The same flaw in a feed algorithm and in a settlement
+          system are not the same bug. I want my work to matter where it matters most, and that's
+          financial systems. It's why I'm specifically drawn to red teaming banks and fintech
+          companies: the highest-stakes attack surfaces in software, where the adversary is
+          organized, funded, and creative, and where a good defender or a good red teamer has
+          direct, measurable impact on people's actual money.</p>
+
+      <p><strong>3. The audit taught me that speed without depth is a liability.</strong> We were
+          shipping with AI, testing manually, benchmarking, doing everything "right", and it
+          wasn't enough, because none of it modeled an intelligent adversary. Someone has to be
+          paid to think like that adversary. I'd rather it be someone who's been on the receiving
+          end of that report.</p>
+
+      <p><strong>4. It's the same kid, bigger terminal.</strong> Distro-hopping at 15, breaking
+          and fixing my own machine, being comfortable being lost, that was always the same
+          instinct. Security is just that instinct pointed at the most interesting systems humans
+          have built, with permission slips.</p>
+
+      <h2>Where I am now</h2>
+
+      <p>Today I'm fully on the security path: offensive security and red team work, with a
+          focus on fintech and banking systems, in authorized environments, labs, and programs,
+          because that's the only way this work means anything. I'm studying the tradecraft
+          seriously: recon, exploitation, smart contract auditing, the chaining of small issues
+          into real attack paths, and, because the audit report also made me obsessed with this
+          side, detection: how the things I do get seen, logged, and caught.</p>
+
+      <p>I'll write about it here as I go: what I learn, what breaks, what surprised me. The
+          audit report that shocked me will always be the line I measure against, the moment I
+          found out that confidence without an adversary is just an untested assumption.</p>
+
+      <p>GM. The pivot was worth it. I'm glad I did it.</p>
+
+      <p><a href="../articles.html">← Back to all articles</a></p>
+    </main>
+
+    <aside class="sidebar right-sidebar">
+      <a href="../articles.html">All articles</a>
+      <p>Security, red teaming, and the road from founding engineer to attacker's seat.</p>
+    </aside>
+
+    <footer>
+      <p>Last updated: December 2026. This site is maintained by Anurag.</p>
+    </footer>
+  </div>
+
+</body>
+
+</html>
