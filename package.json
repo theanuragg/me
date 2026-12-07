@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build && node scripts/postbuild.mjs",
+    "dev": "next dev",
+    "build": "next build && node scripts/postbuild.mjs",
     "serve": "npx serve out"
   },
   "dependencies": {
