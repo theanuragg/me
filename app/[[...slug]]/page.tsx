@@ -10,6 +10,7 @@ import {
   extractModuleScripts,
   extractCanonical,
   extractMeta,
+  extractMetaAll,
 } from "@/lib/html";
 
 type Params = { slug?: string[] };
@@ -51,11 +52,51 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const twImgAlt = extractMeta(html, "twitter:image:alt") ?? title;
   const canonical = extractCanonical(html) ?? undefined;
 
-  const image = ogImage ? { url: ogImage, alt: ogImgAlt, ...(ogImgW && { width: Number(ogImgW) }), ...(ogImgH && { height: Number(ogImgH) }) } : undefined;
+  const keywords = extractMeta(html, "keywords")
+    ?.split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const robots = extractMeta(html, "robots") ?? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  const googlebot = extractMeta(html, "googlebot") ?? robots;
+  const author = extractMeta(html, "author") ?? artAuthor ?? undefined;
+  const referrer = extractMeta(html, "referrer") ?? "strict-origin-when-cross-origin";
+  const themeColor = extractMeta(html, "theme-color") ?? "#ffffff";
+  const artSection = extractMeta(html, "article:section") ?? (relPath.startsWith("writing/") ? "Security" : undefined);
+  const artTags = extractMetaAll(html, "article:tag");
+  const artModified = extractMeta(html, "article:modified_time") ?? artPub;
+  const imageType = extractMeta(html, "og:image:type") ?? undefined;
+  const imageSecureUrl = extractMeta(html, "og:image:secure_url") ?? undefined;
+
+  const image = ogImage
+    ? {
+        url: ogImage,
+        secureUrl: imageSecureUrl,
+        alt: ogImgAlt,
+        ...(ogImgW && { width: Number(ogImgW) }),
+        ...(ogImgH && { height: Number(ogImgH) }),
+        ...(imageType && { type: imageType }),
+      }
+    : undefined;
+
+  const articleOpenGraph =
+    ogType === "article"
+      ? {
+          publishedTime: artPub,
+          modifiedTime: artModified,
+          authors: author ? [author] : undefined,
+          section: artSection,
+          tags: artTags.length > 0 ? artTags : undefined,
+        }
+      : {};
 
   return {
     title,
     description,
+    keywords: keywords && keywords.length > 0 ? keywords : undefined,
+    authors: author ? [{ name: author }] : undefined,
+    creator: author,
+    publisher: author,
+    robots,
     alternates: canonical ? { canonical } : undefined,
     openGraph: {
       title: ogTitle,
@@ -65,9 +106,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       locale: ogLocale,
       type: ogType as any,
       images: image ? [image] : undefined,
-      ...(ogType === "article" && (artPub || artAuthor)
-        ? { publishedTime: artPub, authors: artAuthor ? [artAuthor] : undefined }
-        : {}),
+      ...articleOpenGraph,
     } as any,
     twitter: {
       card: twCard as any,
@@ -76,6 +115,14 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       images: twImage ? [{ url: twImage, alt: twImgAlt }] : undefined,
       site: twSite,
       creator: twCreator,
+    } as any,
+    other: {
+      googlebot,
+      referrer,
+      "theme-color": themeColor,
+      ...(artSection ? { "article:section": artSection } : {}),
+      ...(artModified ? { "article:modified_time": artModified } : {}),
+      ...(artTags.length > 0 ? { "article:tag": artTags.join(", ") } : {}),
     },
   };
 }

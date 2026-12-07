@@ -1,0 +1,13 @@
+sequenceDiagram
+    autonumber
+    actor Attacker
+    participant API
+    participant Log
+    participant Verify
+    participant Key
+
+    Attacker->>API: mint token
+    Attacker->>Log: read token
+    Attacker->>Verify: exchange token
+    Attacker->>Key: export key
+    Key-->>Attacker: privateKey

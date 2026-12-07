@@ -70,3 +70,17 @@ export function extractMeta(html: string, attr: string): string | null {
   const alt = new RegExp(`<meta[^>]*content="([^"]*)"[^>]*(?:name|property)="${escaped}"`, "i");
   return match(html, re) ?? match(html, alt);
 }
+
+export function extractMetaAll(html: string, attr: string): string[] {
+  const escaped = attr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`<meta[^>]*(?:name|property)="${escaped}"[^>]*content="([^"]*)"`, "gi");
+  const alt = new RegExp(`<meta[^>]*content="([^"]*)"[^>]*(?:name|property)="${escaped}"`, "gi");
+  const values: string[] = [];
+  for (const source of [re, alt]) {
+    for (const m of html.matchAll(source)) {
+      const value = m[1].trim();
+      if (value && !values.includes(value)) values.push(value);
+    }
+  }
+  return values;
+}

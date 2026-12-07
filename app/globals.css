@@ -165,6 +165,19 @@ main .system-diagram svg {
     height: auto;
 }
 
+main .system-diagram img {
+    display: block;
+    width: 100%;
+    min-width: 700px;
+    height: auto;
+}
+
+main .system-diagram figcaption {
+    margin-top: 8px;
+    font-size: 0.85em;
+    color: #555;
+}
+
 .book-img {
     width: 100%;
     height: auto;
