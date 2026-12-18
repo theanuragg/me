@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Avenir Next, Inter, Helvetica Neue, Arial, sans-serif" role="img" aria-labelledby="title desc" text-rendering="geometricPrecision">
+<title>A sibling frame rewrote where the card data belonged</title>
+<desc>The card fields stayed in the Moov origin. The control message did not care which frame sent it. no event.origin · no event.source · no nonce · no user gesture</desc>
+<defs><marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 Z" fill="#111111"></path></marker></defs>
+<rect x="0" y="0" width="1200" height="760" fill="#ffffff"></rect>
+<text x="72" y="106" font-size="40" font-weight="700" fill="#111111">A sibling frame rewrote where the card data belonged</text>
+<text x="72" y="156" font-size="20" fill="#5f6368">The card fields stayed in the Moov origin. The control message did not care which frame sent it.</text>
+<line x1="120" y1="430" x2="1080" y2="430" stroke="#b9b9b9" stroke-width="1.8" stroke-dasharray="8 12"></line>
+<text x="180" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">01</text>
+<g transform="translate(180,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="10" r="9"></circle><path d="M-18 -8 A22 22 0 0 1 18 -8"></path><path d="M-27 -24 A34 34 0 0 1 27 -24"></path><path d="M-36 -40 A46 46 0 0 1 36 -40"></path></g>
+<text x="180" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="180" dy="0">co-resident frame</tspan></text>
+<text x="180" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="180" dy="0">any sibling iframe</tspan></text>
+<text x="460" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">02</text>
+<g transform="translate(460,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="64" ry="37"></ellipse><path d="M-17 30 L-31 53 L8 35"></path><path d="M-35 -9 L35 -9"></path><path d="M-35 9 L18 9"></path></g>
+<text x="460" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="460" dy="0">control message</tspan></text>
+<text x="460" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="460" dy="0">oauthToken + accountID</tspan></text>
+<text x="740" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">03</text>
+<g transform="translate(740,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -48 L45 -30 V4 C45 33 25 46 0 57 C-25 46 -45 33 -45 4 V-30 Z"></path><circle cx="0" cy="-7" r="10"></circle><path d="M0 5 L0 17"></path></g>
+<text x="740" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="740" dy="0">CardInput frame</tspan></text>
+<text x="740" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="740" dy="0">origin v1.11.10</tspan></text>
+<text x="1020" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">04</text>
+<g transform="translate(1020,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-17" r="16"></circle><path d="M-28 33 C-28 14 -14 10 0 10 C14 10 28 14 28 33"></path></g>
+<text x="1020" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="1020" dy="0">card data lands</tspan></text>
+<text x="1020" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="1020" dy="0">attacker account</tspan></text>
+<line x1="296" y1="340" x2="332" y2="340" stroke="#111111" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+<line x1="576" y1="340" x2="612" y2="340" stroke="#111111" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+<line x1="856" y1="340" x2="892" y2="340" stroke="#111111" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+<text x="600" y="664.0" font-size="20" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="600" dy="0">no event.origin · no event.source · no nonce · no user gesture</tspan></text>
+</svg>

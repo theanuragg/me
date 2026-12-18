@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" font-family="Avenir Next, Inter, Helvetica Neue, Arial, sans-serif" role="img" aria-labelledby="title desc" text-rendering="geometricPrecision">
+<title>Four requests from an internet connection to a wallet key</title>
+<desc>The victim never has to open the email. The attacker mints the token, reads it back, exchanges it, and keeps the key. 15-minute token  →  30-day session  →  permanent key</desc>
+<defs><marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 Z" fill="#111111"></path></marker></defs>
+<rect x="0" y="0" width="1200" height="760" fill="#ffffff"></rect>
+<text x="72" y="106" font-size="40" font-weight="700" fill="#111111">Four requests from an internet connection to a wallet key</text>
+<text x="72" y="156" font-size="20" fill="#5f6368">The victim never has to open the email. The attacker mints the token, reads it back, exchanges it, and keeps the key.</text>
+<line x1="120" y1="430" x2="1080" y2="430" stroke="#b9b9b9" stroke-width="1.8" stroke-dasharray="8 12"></line>
+<text x="180" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">01</text>
+<g transform="translate(180,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-38 6 L38 -20 L21 36 L9 13 Z"></path><path d="M9 13 L38 -20"></path></g>
+<text x="180" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="180" dy="0">mint magic-link token</tspan></text>
+<text x="180" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="180" dy="0">POST /login/email/request</tspan></text>
+<text x="460" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">02</text>
+<g transform="translate(460,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="-30" rx="56" ry="19"></ellipse><path d="M-56 -30 L-56 30"></path><path d="M56 -30 L56 30"></path><path d="M-56 30 A56 19 0 0 0 56 30"></path></g>
+<text x="460" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="460" dy="0">read public log</tspan></text>
+<text x="460" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="460" dy="0">GET /custom-email/messages</tspan></text>
+<text x="740" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">03</text>
+<g transform="translate(740,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="48" ry="27"></ellipse><text x="0" y="8" font-size="19" font-weight="700" fill="#111111" stroke="none" text-anchor="middle">JWT</text></g>
+<text x="740" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="740" dy="0">exchange for session</tspan></text>
+<text x="740" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="740" dy="0">POST /login/email/verify</tspan></text>
+<text x="1020" y="222" font-size="17" font-weight="600" fill="#b9b9b9" text-anchor="middle">04</text>
+<g transform="translate(1020,340) scale(1.0)" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="-19" cy="0" r="13"></circle><circle cx="-19" cy="0" r="4" fill="none"></circle><path d="M-6 0 L48 0"></path><path d="M31 0 L31 15"></path><path d="M43 0 L43 15"></path></g>
+<text x="1020" y="469.6" font-size="22" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="1020" dy="0">export wallet key</tspan></text>
+<text x="1020" y="504.8" font-size="16" fill="#5f6368" font-weight="500" text-anchor="middle"><tspan x="1020" dy="0">GET /user/pk</tspan></text>
+<line x1="296" y1="340" x2="332" y2="340" stroke="#111111" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+<line x1="576" y1="340" x2="612" y2="340" stroke="#111111" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+<line x1="856" y1="340" x2="892" y2="340" stroke="#111111" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowhead)"></line>
+<text x="600" y="664.0" font-size="20" fill="#111111" font-weight="700" text-anchor="middle"><tspan x="600" dy="0">15-minute token  →  30-day session  →  permanent key</tspan></text>
+</svg>
