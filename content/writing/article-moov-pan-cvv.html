@@ -166,9 +166,9 @@
           boundary is only visual.</p>
 
       <figure class="system-diagram">
-        <img src="/diagrams/moov-message-boundary.svg"
-          alt="Four-step line diagram: a co-resident sibling frame sends an unauthenticated control message containing OAuth token and account ID into the Moov CardInput frame, which submits card data to the attacker account.">
-        <figcaption>Sibling Skim is a control-channel failure: the call is reachable, so the destination is attacker-controlled.</figcaption>
+        <img src="/moov2.png"
+          alt="Detailed Moov Drops Sibling Skim architecture diagram: the merchant checkout DOM contains a co-resident third-party script context and the Moov Drops isolation context. The merchant queue receives window postMessage events, the event processor validates only data.type, the ad iframe injects a property update and method call, the protected DOM form exposes PAN/expiry/CVV/ZIP, the submit method forwards card data to the Moov backend API with attacker-selected account and bearer token, and the resulting card lands in the attacker-controlled Moov account.">
+        <figcaption>Sibling Skim is a control-channel failure: the call is reachable, so the destination becomes attacker-controlled.</figcaption>
       </figure>
 
       <p>The threat model also has to include the rest of the page. Modern checkout pages load
